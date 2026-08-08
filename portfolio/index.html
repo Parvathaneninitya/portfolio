@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parvataneni Nitya Santhoshi | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS Variables & Theme */
+    :root {
+      --bg-dark: #090d16;
+      --card-bg: rgba(22, 30, 49, 0.65);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #38bdf8;
+      --accent-purple: #818cf8;
+      --gradient-primary: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --error: #fb7185;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    .glow-bg {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(0,0,0,0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-bg-2 {
+      position: fixed;
+      bottom: -100px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.12) 0%, rgba(0,0,0,0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(9, 13, 22, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--card-border);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.35rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 0;
+    }
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+
+    /* Hero Section with Profile Image Grid */
+    .hero-wrapper {
+      min-height: calc(85vh - 75px);
+      display: flex;
+      align-items: center;
+    }
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    /* Modern Rounded Portrait Frame */
+    .hero-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .profile-img-frame {
+      position: relative;
+      width: 320px;
+      height: 420px;
+      border-radius: 24px;
+      padding: 6px;
+      background: var(--gradient-primary);
+      box-shadow: 0 10px 40px rgba(56, 189, 248, 0.25);
+      overflow: hidden;
+    }
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      object-position: top center;
+      background-color: var(--card-bg);
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 0.9rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent-cyan);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+    .hero-title .gradient-text {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 1.25rem;
+    }
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: #000;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(56, 189, 248, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-cyan);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 1.5rem;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Projects Filter */
+    .filter-container {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    .tech-stack {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .tech-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 4px;
+      color: var(--accent-purple);
+    }
+
+    /* Skills & Coding Profiles */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-category {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .skill-category h3 {
+      font-size: 1.1rem;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+    }
+    .skill-list {
+      list-style: none;
+    }
+    .skill-item {
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-item::before {
+      content: "▹";
+      color: var(--accent-purple);
+    }
+    .profile-link {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .profile-link:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Contact Form */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-info-link {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+    .contact-info-link:hover {
+      text-decoration: underline;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.85rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+    .error-text {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    #status-msg {
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-image-wrapper {
+        order: -1;
+        margin-bottom: 1rem;
+      }
+      .profile-img-frame {
+        width: 280px;
+        height: 360px;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .hero-title { font-size: 2.5rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-bg"></div>
+  <div class="glow-bg-2"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#hero" class="logo">&lt;Nitya.Dev /&gt;</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-wrapper">
+    <div class="container">
+      <div class="hero-container">
+        
+        <div>
+          <span class="badge">Full Stack Developer Track</span>
+          
+          <!-- Name as Main Heading -->
+          <h1 class="hero-title">
+            <span class="gradient-text">Parvataneni Nitya Santhoshi</span>
+          </h1>
+          <div class="hero-subtitle-text">Full Stack Engineer & Computer Science Undergraduate</div>
+          
+          <!-- Bio -->
+          <p class="hero-description">
+            A 3rd-year CSE Student at Shri Vishnu Engineering College for Women maintaining an 8.72 CGPA. Driven by a passion for building scalable web systems, dynamic user interfaces, and solving complex algorithmic challenges.
+          </p>
+          
+          <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="https://github.com/Parvathaneninitya" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/nitya-santhoshi-154261328" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Professional Profile Picture Frame -->
+        <div class="hero-image-wrapper">
+          <div class="profile-img-frame">
+            <img src="nityaportfolio.jpg" alt="Parvataneni Nitya Santhoshi" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Nitya+Santhoshi&background=38bdf8&color=000&size=380'">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">8.72</div>
+          <div class="stat-label">B.Tech CGPA (SVECW)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Hackathon Wins</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Certifications Earned</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Full Stack Developer, Competitive Programmer & Hackathon Winner</p>
+      
+      <p style="color: var(--text-muted); max-width: 850px; font-size: 1.1rem; margin-bottom: 1.25rem;">
+        I am a 3rd-year Computer Science and Engineering undergraduate at Shri Vishnu Engineering College for Women (CGPA: 8.72), combining strong core fundamentals in Data Structures, Algorithms, Java, and Python with modern full-stack web development.
+      </p>
+
+      <p style="color: var(--text-muted); max-width: 850px; font-size: 1.1rem; margin-bottom: 1.25rem;">
+        I thrive in high-impact problem-solving settings—demonstrated by winning <strong>Failathon 2.0 (Agritech)</strong> & <strong>Ideathon 2025 (Campus Connect)</strong>, and competing nationally in the <strong>National DIGIPOL Hackathon 2026</strong> and <strong>SIH 2025</strong>.
+      </p>
+
+      <p style="color: var(--text-muted); max-width: 850px; font-size: 1.1rem;">
+        My focus is on delivering end-to-end applications like <strong>NotiFly</strong> (automated event reminder logic) and <strong>Semester Vault</strong> (dynamic SGPA/CGPA calculation engine), emphasizing clean architecture, performant logic, and responsive UI design.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Technical Expertise & Profiles</h2>
+      <p class="section-subtitle">Core tech stack, certifications, and competitive coding profiles.</p>
+
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Languages & Fundamentals</h3>
+          <ul class="skill-list">
+            <li class="skill-item">Java</li>
+            <li class="skill-item">Python</li>
+            <li class="skill-item">C</li>
+            <li class="skill-item">Data Structures & Algorithms</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>Web Development</h3>
+          <ul class="skill-list">
+            <li class="skill-item">HTML5 / CSS3</li>
+            <li class="skill-item">JavaScript (ES6+)</li>
+            <li class="skill-item">Responsive UI Architecture</li>
+            <li class="skill-item">Git & GitHub</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>Coding Profiles</h3>
+          <ul class="skill-list">
+            <li class="skill-item"><a href="https://leetcode.com/u/nitya%20santhoshi/" target="_blank" class="profile-link">LeetCode: nitya santhoshi ↗</a></li>
+            <li class="skill-item"><a href="https://www.codechef.com/users/nitya9" target="_blank" class="profile-link">CodeChef: nitya 9 ↗</a></li>
+            <li class="skill-item"><a href="https://codeforces.com/profile/nitya%20santhoshi" target="_blank" class="profile-link">Codeforces: nitya santhoshi ↗</a></li>
+            <li class="skill-item"><a href="https://www.hackerrank.com/profile/nityasanthoshi99" target="_blank" class="profile-link">HackerRank: nityasanthoshi99 ↗</a></li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>Certifications</h3>
+          <ul class="skill-list">
+            <li class="skill-item">NPTEL Intro to IoT (Elite Silver)</li>
+            <li class="skill-item">Infosys Springboard Python</li>
+            <li class="skill-item">National DIGIPOL Hackathon 2026</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Selected works demonstrating frontend & systems capability.</p>
+
+      <div class="filter-container">
+        <button class="filter-btn active" onclick="filterProjects('all', event)">All Projects</button>
+        <button class="filter-btn" onclick="filterProjects('web', event)">Web Apps</button>
+        <button class="filter-btn" onclick="filterProjects('system', event)">Systems</button>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card" data-category="web">
+          <h3 class="project-title">NotiFly Smart Notification</h3>
+          <p class="project-desc">
+            A web-based notification and event reminder system streamlining administrator-to-user communications with automated trigger logic for deadlines.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+          <a href="https://github.com/Parvathaneninitya/NotiFly" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none;">View Source Code ↗</a>
+        </div>
+
+        <div class="project-card" data-category="system">
+          <h3 class="project-title">Semester Vault</h3>
+          <p class="project-desc">
+            Dynamic student record management system with automated SGPA/CGPA calculation logic across multiple academic semesters.
+          </p>
+          <div class="tech-stack">
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">VS Code</span>
+            <span class="tech-tag">Algorithms</span>
+          </div>
+          <a href="https://github.com/Parvathaneninitya/SemesterVault" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none;">View Source Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Reach out for opportunities, queries, or collaborations.</p>
+
+      <div class="contact-wrapper">
+        <div>
+          <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Direct Contact</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            Feel free to email me directly or send a message using the form.
+          </p>
+          <p style="color: var(--text-main); margin-bottom: 0.8rem;">
+            <strong>Email:</strong> 
+            <a href="mailto:nityasanthoshi99@gmail.com" class="contact-info-link">nityasanthoshi99@gmail.com ↗</a>
+          </p>
+          <p style="color: var(--text-main); margin-bottom: 0.8rem;">
+            <strong>Phone:</strong> 
+            <a href="tel:+919392311629" class="contact-info-link">+91 9392311629 ↗</a>
+          </p>
+          <p style="color: var(--text-main);">
+            <strong>Location:</strong> Bhimavaram, AP, India
+          </p>
+        </div>
+
+        <!-- Integrated Formspree Action URL -->
+        <form id="contact-form" action="https://formspree.io/f/meajezyq" method="POST">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="e.g. ShadowFox Evaluator" />
+            <div class="error-text" id="name-err">Please enter your name</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" required placeholder="e.g. mentor@shadowfox.in" />
+            <div class="error-text" id="email-err">Please enter a valid email address</div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Your message here..."></textarea>
+            <div class="error-text" id="msg-err">Message cannot be empty</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          <div id="status-msg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Script -->
+  <script>
+    function filterProjects(category, event) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Formspree Async Handler
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      let valid = true;
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+
+      const nameErr = document.getElementById('name-err');
+      const emailErr = document.getElementById('email-err');
+      const msgErr = document.getElementById('msg-err');
+      const statusMsg = document.getElementById('status-msg');
+
+      [nameErr, emailErr, msgErr].forEach(el => el.style.display = 'none');
+      statusMsg.innerText = '';
+
+      if (!name.value.trim()) {
+        nameErr.style.display = 'block';
+        valid = false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim() || !emailPattern.test(email.value.trim())) {
+        emailErr.style.display = 'block';
+        valid = false;
+      }
+
+      if (!message.value.trim()) {
+        msgErr.style.display = 'block';
+        valid = false;
+      }
+
+      if (valid) {
+        statusMsg.style.color = 'var(--accent-cyan)';
+        statusMsg.innerText = 'Sending message...';
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            statusMsg.style.color = 'var(--success)';
+            statusMsg.innerText = '✔ Message sent successfully! I will get back to you soon.';
+            contactForm.reset();
+          } else {
+            statusMsg.style.color = 'var(--error)';
+            statusMsg.innerText = 'Unable to send message. Please email me directly at nityasanthoshi99@gmail.com.';
+          }
+        } catch (error) {
+          statusMsg.style.color = 'var(--error)';
+          statusMsg.innerText = 'Network error. Please try again or email directly.';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
